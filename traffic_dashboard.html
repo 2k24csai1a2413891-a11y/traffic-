@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Management Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #4299e1;
+            --alert: #e53e3e;
+            --success: #38a169;
+            --warning: #dd6b20;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        .card {
+            transition: all 0.3s ease;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-active { background-color: var(--success); }
+        .status-inactive { background-color: var(--warning); }
+        .status-emergency { background-color: var(--alert); animation: pulse 1.5s infinite; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .traffic-light {
+            width: 80px;
+            height: 200px;
+            background-color: #333;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .light {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #444;
+        }
+
+        .light.active.red { background-color: #ef4444; box-shadow: 0 0 20px #ef4444; }
+        .light.active.yellow { background-color: #f59e0b; box-shadow: 0 0 20px #f59e0b; }
+        .light.active.green { background-color: #10b981; box-shadow: 0 0 20px #10b981; }
+
+        #mapContainer {
+            height: 100%;
+            min-height: 300px;
+            background-color: #e2e8f0;
+            border-radius: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sensor-value { font-size: 1.5rem; font-weight: bold; }
+        .congestion-high { color: var(--alert); }
+        .congestion-medium { color: var(--warning); }
+        .congestion-low { color: var(--success); }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- ✅ Example header -->
+    <header class="bg-blue-900 text-white p-4 shadow-md">
+        <h1 class="text-2xl font-bold">🚦 Traffic Management Dashboard</h1>
+    </header>
+
+    <!-- ✅ Example content -->
+    <main class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card bg-white p-4">
+            <h2 class="text-xl font-semibold mb-2">Traffic Light</h2>
+            <div class="traffic-light mx-auto">
+                <div class="light red active"></div>
+                <div class="light yellow"></div>
+                <div class="light green"></div>
+            </div>
+        </div>
+
+        <div class="card bg-white p-4">
+            <h2 class="text-xl font-semibold mb-2">Congestion Level</h2>
+            <p class="sensor-value congestion-medium">Medium</p>
+        </div>
+
+        <div class="card bg-white p-4">
+            <h2 class="text-xl font-semibold mb-2">Ambulance Status</h2>
+            <span class="status-indicator status-emergency"></span> Emergency Active
+        </div>
+    </main>
+
+</body>
+</html>
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment / sensitive files
+.env
+
+# IDE settings
+.vscode/
+.idea/
+
+
+---
+
+### ✅ Next Steps
+1. Put these 3 files in a folder (e.g., `traffic-dashboard/`).  
+2. Run these commands:
+
+```bash
+cd traffic-dashboard
+git init
+git remote add origin https://github.com/2k24csai1a2413891-a11y/traffic-.git
+git branch -M main
+git add .
+git commit -m "first commit - traffic management dashboard"
+git push -u origin main
+
+
+
